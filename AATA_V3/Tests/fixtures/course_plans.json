@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "note": "Invented course plans for the tests. Real plans go in Data/AATA_CoursePlans.json.",
+  "courses": [
+    {
+      "id": "class-1",
+      "title": "CLASS 1",
+      "period": "1",
+      "cycleDay": "B",
+      "teacher": "TEACHER ONE",
+      "room": "201",
+      "source": "Invented plan for the tests",
+      "planType": "quarter_weeks",
+      "items": [
+        {
+          "quarter": "Term 1",
+          "week": 1,
+          "text": "CLASS 1 lesson 1"
+        },
+        {
+          "quarter": "Term 1",
+          "week": 2,
+          "text": "CLASS 1 lesson 2"
+        },
+        {
+          "quarter": "Term 1",
+          "week": 3,
+          "text": "CLASS 1 lesson 3"
+        },
+        {
+          "quarter": "Term 1",
+          "week": 5,
+          "text": "CLASS 1 lesson 5"
+        }
+      ]
+    },
+    {
+      "id": "class-2",
+      "title": "CLASS 2",
+      "period": "2",
+      "cycleDay": "B",
+      "teacher": "TEACHER TWO",
+      "room": "202",
+      "source": "Invented plan for the tests",
+      "planType": "dated",
+      "items": [
+        {
+          "date": "2028-09-08",
+          "text": "CLASS 2 lesson 1"
+        },
+        {
+          "date": "2028-09-12",
+          "text": "CLASS 2 lesson 2"
+        },
+        {
+          "date": "2028-09-25",
+          "text": "READING CHECK (3.1-3.4)"
+        },
+        {
+          "date": "2028-09-27",
+          "text": "CLASS 2 lesson 3"
+        }
+      ]
+    },
+    {
+      "id": "class-3",
+      "title": "CLASS 3",
+      "period": "3",
+      "cycleDay": "A",
+      "teacher": "TEACHER THREE",
+      "room": "203",
+      "source": "Invented plan for the tests",
+      "planType": "dated",
+      "items": [
+        {
+          "date": "2028-09-07",
+          "text": "CLASS 3 lesson 1"
+        },
+        {
+          "date": "2028-09-11",
+          "text": "CLASS 3 lesson 2"
+        },
+        {
+          "date": "2028-10-04",
+          "text": "Unit 2 Test"
+        }
+      ]
+    },
+    {
+      "id": "class-5",
+      "title": "CLASS 5",
+      "period": "5",
+      "cycleDay": "A",
+      "teacher": "TEACHER FIVE",
+      "room": "205",
+      "source": "Invented plan for the tests",
+      "planType": "dated",
+      "items": [
+        {
+          "date": "2028-09-13",
+          "text": "CLASS 5 lesson 1"
+        },
+        {
+          "date": "2028-09-19",
+          "text": "CLASS 5 lesson 2"
+        },
+        {
+          "date": "2028-10-27",
+          "text": "Test Chapter 3 Part 2"
+        }
+      ]
+    },
+    {
+      "id": "class-8",
+      "title": "CLASS 8",
+      "period": "8",
+      "cycleDay": "B",
+      "teacher": "TEACHER ONE",
+      "room": "201",
+      "source": "Invented plan for the tests",
+      "planType": "mixed",
+      "items": [
+        {
+          "quarter": "Term 1",
+          "week": 4,
+          "text": "CLASS 8 lesson 1"
+        },
+        {
+          "quarter": "Term 2",
+          "week": 3,
+          "text": "CLASS 8 lesson 2"
+        },
+        {
+          "quarter": "Term 3",
+          "week": 6,
+          "text": "CLASS 8 lesson 3"
+        },
+        {
+          "date": "2029-03-21",
+          "text": "Final version of project due"
+        }
+      ]
+    }
+  ]
+}

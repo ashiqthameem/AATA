@@ -1,0 +1,26 @@
+# Data / runtime state — personal to this machine, not code
+AATA_V3/Data/
+# What the setup downloads for itself (private Python, unfinished downloads)
+AATA_V3/Runtime/
+
+# Environments and build output, wherever they appear
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+
+*.db
+*.db.bak*
+*.log
+.DS_Store
+
+# Only AATA_V3 belongs to this project. Any other folder or notes file kept next to it stays on
+# this computer.
+/*/
+!/AATA_V3/
+!/.github/
+/*.md
+!/README.md
+!/THIRD_PARTY_NOTICES.md
+!/LICENSE.md
+/AATA_V3/Docs/

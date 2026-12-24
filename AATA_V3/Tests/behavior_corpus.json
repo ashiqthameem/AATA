@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "description": "Executable V3 input-to-route contract. Cases stay at the router layer so failures identify intent and context regressions before UI or model output is involved.",
+  "cases": [
+    {
+      "id": "timer-basic",
+      "input": "start 25 minute timer",
+      "expected": { "handledLocally": true, "type": "timer.start", "action.kind": "timer_start", "action.seconds": 1500, "routeTarget": "FOCUS_SESSION" }
+    },
+    {
+      "id": "timer-number-words",
+      "input": "start twenty-five minute timer",
+      "expected": { "handledLocally": true, "action.kind": "timer_start", "action.seconds": 1500 }
+    },
+    {
+      "id": "timer-conservative-typos",
+      "input": "starrt 10 minute tiemr",
+      "expected": { "handledLocally": true, "action.kind": "timer_start", "action.seconds": 600 }
+    },
+    {
+      "id": "reminder-bare-clarifies",
+      "input": "remind me",
+      "expected": { "handledLocally": true, "type": "clarification.required", "action.kind": "clarification", "intent.subtype": "reminder_or_memory", "routeTarget": "CLARIFICATION" }
+    },
+    {
+      "id": "reminder-task",
+      "input": "remind me to call Mom",
+      "expected": { "handledLocally": true, "type": "task.add", "action.kind": "task_add", "action.text": "call Mom", "routeTarget": "TASK_ACTION" }
+    },
+    {
+      "id": "memory-save-context",
+      "input": "save this",
+      "setup": { "recentAssistant": "The derivative measures instantaneous rate of change." },
+      "expected": { "handledLocally": true, "type": "memory.create", "action.kind": "memory_create", "action.text": "The derivative measures instantaneous rate of change.", "routeTarget": "MEMORY_ACTION" }
+    },
+    {
+      "id": "memory-save-missing-context",
+      "input": "save this",
+      "expected": { "handledLocally": true, "type": "clarification.required", "intent.subtype": "missing_reference", "routeTarget": "CLARIFICATION" }
+    },
+    {
+      "id": "task-add-context",
+      "input": "add that",
+      "setup": { "recentAssistant": "I recommend adding 'Review chapter 4 notes' to your task list." },
+      "expected": { "handledLocally": true, "type": "task.add", "action.kind": "task_add", "action.text": "Review chapter 4 notes", "routeTarget": "TASK_ACTION" }
+    },
+    {
+      "id": "task-add-missing-context",
+      "input": "add that",
+      "expected": { "handledLocally": true, "type": "clarification.required", "intent.subtype": "missing_reference" }
+    },
+    {
+      "id": "focus-topic-single-match",
+      "input": "focus on calculus",
+      "setup": { "tasks": [{ "id": "task-calc", "title": "Finish calculus homework", "status": "active" }] },
+      "expected": { "handledLocally": true, "type": "focus.start", "action.kind": "focus_start", "action.text": "Finish calculus homework", "routeTarget": "FOCUS_SESSION" }
+    },
+    {
+      "id": "focus-topic-missing",
+      "input": "focus on calculus",
+      "setup": { "tasks": [{ "id": "task-bio", "title": "Review biology", "status": "active" }] },
+      "expected": { "handledLocally": true, "type": "clarification.required", "intent.subtype": "focus_missing_task" }
+    },
+    {
+      "id": "focus-topic-multiple",
+      "input": "focus on calculus",
+      "setup": { "tasks": [{ "id": "task-1", "title": "Calculus worksheet", "status": "active" }, { "id": "task-2", "title": "Calculus corrections", "status": "active" }] },
+      "expected": { "handledLocally": true, "type": "clarification.required", "intent.subtype": "focus_multiple_tasks" }
+    },
+    {
+      "id": "study-context-needs-source",
+      "input": "help me study",
+      "expected": { "handledLocally": true, "type": "clarification.required", "intent.subtype": "study_source" }
+    },
+    {
+      "id": "study-context-active-file",
+      "input": "help me study",
+      "setup": { "activeFile": { "fileId": "file-1", "fileName": "Biology.pdf" } },
+      "expected": { "handledLocally": true, "type": "study.file_teach", "action.kind": "file_teach", "action.fileId": "file-1", "routeTarget": "WIDGET_RENDER" }
+    },
+    {
+      "id": "quiz-context-active-file",
+      "input": "quiz me",
+      "setup": { "activeFile": { "fileId": "file-1", "fileName": "Biology.pdf" } },
+      "expected": { "handledLocally": true, "type": "study.file_quiz", "action.kind": "file_quiz", "action.fileId": "file-1" }
+    },
+    {
+      "id": "quiz-context-generic-pdf-reference",
+      "input": "quiz me on this PDF",
+      "setup": { "activeFile": { "fileId": "file-1", "fileName": "Biology.pdf" } },
+      "expected": { "handledLocally": true, "type": "study.file_quiz", "action.kind": "file_quiz", "action.fileId": "file-1", "action.scope": null }
+    },
+    {
+      "id": "quiz-context-real-topic",
+      "input": "quiz me on thermodynamics",
+      "setup": { "activeFile": { "fileId": "file-1", "fileName": "Physics.pdf" } },
+      "expected": { "handledLocally": true, "type": "study.file_quiz", "action.kind": "file_quiz", "action.scope.topic": "thermodynamics" }
+    },
+    {
+      "id": "quiz-context-chapter-scope",
+      "input": "quiz me on chapter 3",
+      "setup": { "activeFile": { "fileId": "file-1", "fileName": "Biology.pdf" } },
+      "expected": { "handledLocally": true, "type": "study.file_quiz", "action.kind": "file_quiz", "action.scope.chapter": "3", "routeTarget": "WIDGET_RENDER" }
+    },
+    {
+      "id": "quiz-context-page-range",
+      "input": "quiz me on pages 10-15",
+      "setup": { "activeFile": { "fileId": "file-1", "fileName": "Biology.pdf" } },
+      "expected": { "handledLocally": true, "type": "study.file_quiz", "action.scope.pageStart": 10, "action.scope.pageEnd": 15 }
+    },
+    {
+      "id": "file-page-summary",
+      "input": "summarize page 10",
+      "setup": { "activeFile": { "fileId": "file-1", "fileName": "Biology.pdf" } },
+      "expected": { "handledLocally": true, "type": "study.file_query", "action.kind": "file_query", "action.mode": "summary", "action.scope.pageStart": 10 }
+    },
+    {
+      "id": "file-grounded-query",
+      "input": "what does the document say about mitochondria?",
+      "setup": { "activeFile": { "fileId": "file-1", "fileName": "Biology.pdf" } },
+      "expected": { "handledLocally": true, "type": "study.file_query", "action.kind": "file_query", "action.fileId": "file-1" }
+    },
+    {
+      "id": "file-whole-document-overview",
+      "input": "what does this document say?",
+      "setup": { "activeFile": { "fileId": "file-1", "fileName": "Biology.pdf" } },
+      "expected": { "handledLocally": true, "type": "study.file_query", "action.kind": "file_query", "action.mode": "summary", "action.fileId": "file-1" }
+    },
+    {
+      "id": "file-whole-pdf-about",
+      "input": "what is this PDF about?",
+      "setup": { "activeFile": { "fileId": "file-1", "fileName": "Biology.pdf" } },
+      "expected": { "handledLocally": true, "type": "study.file_query", "action.kind": "file_query", "action.mode": "summary", "action.fileId": "file-1" }
+    },
+    {
+      "id": "file-whole-overview-missing-source",
+      "input": "give me an overview of this file",
+      "expected": { "handledLocally": true, "type": "clarification.required", "intent.subtype": "study_source", "routeTarget": "CLARIFICATION" }
+    },
+    {
+      "id": "file-page-query-missing-source",
+      "input": "what does page 10 say?",
+      "expected": { "handledLocally": true, "type": "clarification.required", "intent.subtype": "study_source", "routeTarget": "CLARIFICATION" }
+    },
+    {
+      "id": "file-mastery-progress",
+      "input": "show my progress",
+      "setup": { "activeFile": { "fileId": "file-1", "fileName": "Biology.pdf" } },
+      "expected": { "handledLocally": true, "type": "study.file_perfection", "action.kind": "file_perfection_selector", "action.fileId": "file-1" }
+    },
+    {
+      "id": "file-targeted-remediation",
+      "input": "I keep getting thermodynamics questions wrong",
+      "setup": { "activeFile": { "fileId": "file-1", "fileName": "Physics.pdf" } },
+      "expected": { "handledLocally": true, "type": "study.file_teach", "action.kind": "file_teach", "action.focusTopic": "thermodynamics" }
+    },
+    {
+      "id": "file-quiz-next-question",
+      "input": "next question",
+      "setup": { "activeFile": { "fileId": "file-1", "fileName": "Biology.pdf" }, "activeWidget": { "id": "quiz-1", "type": "file_quiz", "title": "Quiz" } },
+      "expected": { "handledLocally": true, "type": "study.file_quiz_next", "action.kind": "file_quiz_next", "action.fileId": "file-1" }
+    },
+    {
+      "id": "continue-active-file-teaching",
+      "input": "next section",
+      "setup": { "activeFile": { "fileId": "file-1", "fileName": "Biology.pdf" }, "activeWidget": { "id": "widget-1", "type": "file_teach", "title": "Biology" } },
+      "expected": { "handledLocally": true, "type": "study.file_teach", "action.kind": "file_teach", "action.fileId": "file-1" }
+    },
+    {
+      "id": "graph-context-expression",
+      "input": "graph this",
+      "setup": { "recentAssistant": "Consider the inverse function y = 2^x." },
+      "expected": { "handledLocally": true, "type": "graph.open", "action.kind": "graph_open", "action.expression": "2^x", "routeTarget": "WIDGET_RENDER" }
+    },
+    {
+      "id": "graph-context-missing",
+      "input": "graph this",
+      "expected": { "handledLocally": true, "type": "clarification.required", "intent.subtype": "missing_graph_expression" }
+    },
+    {
+      "id": "graph-open",
+      "input": "open graph",
+      "expected": { "handledLocally": true, "type": "graph.open", "action.kind": "graph_open", "action.expression": "" }
+    },
+    {
+      "id": "graph-direct-expression",
+      "input": "graph x^2 + 3x - 4",
+      "expected": { "handledLocally": true, "type": "graph.open", "action.kind": "graph_open", "action.expression": "x^2 + 3x - 4" }
+    },
+    {
+      "id": "widget-close-named",
+      "input": "close graph widget",
+      "expected": { "handledLocally": true, "type": "widget.close.graph_widget", "action.kind": "widget_close_type", "action.widgetType": "graph_widget", "routeTarget": "LOCAL_ACTION" }
+    },
+    {
+      "id": "widget-minimize-active",
+      "input": "minimize this",
+      "setup": { "activeWidget": { "id": "graph-7", "type": "graph_widget", "title": "Graph" } },
+      "expected": { "handledLocally": true, "type": "widget.minimize.active", "action.kind": "widget_minimize_type", "action.widgetId": "graph-7" }
+    },
+    {
+      "id": "widget-close-active",
+      "input": "close it",
+      "setup": { "activeWidget": { "id": "quiz-3", "type": "file_quiz", "title": "Quiz" } },
+      "expected": { "handledLocally": true, "type": "widget.close.active", "action.kind": "widget_close_type", "action.widgetId": "quiz-3" }
+    },
+    {
+      "id": "widget-close-pronoun-no-context",
+      "input": "close it",
+      "expected": { "handledLocally": false, "type": "agent.sage", "routeTarget": "SAGE_RESPONSE" }
+    },
+    {
+      "id": "file-explicit-teach-no-upload",
+      "input": "teach me the uploaded file",
+      "expected": { "handledLocally": true, "type": "file.upload", "action.kind": "file_upload", "routeTarget": "FILE_ACTION" }
+    },
+    {
+      "id": "memory-explicit",
+      "input": "remember that I prefer concise explanations",
+      "expected": { "handledLocally": true, "type": "memory.create", "action.kind": "memory_create", "action.text": "I prefer concise explanations" }
+    },
+    {
+      "id": "memory-retrieval-query",
+      "input": "what do you remember about my calculus preferences?",
+      "expected": { "handledLocally": false, "type": "memory.query", "agentMode": "sage_only", "routeTarget": "SAGE_RESPONSE", "contextFlags.includeMemory": true }
+    },
+    {
+      "id": "research-acronym-clarifies",
+      "input": "Find me a research paper on DHT",
+      "expected": { "handledLocally": true, "type": "clarification.required", "action.kind": "clarification", "intent.category": "ambiguous", "intent.subtype": "research_acronym", "routeTarget": "CLARIFICATION" }
+    },
+    {
+      "id": "research-domain-web-off",
+      "input": "Find me a research paper on DHT in distributed computing",
+      "expected": { "handledLocally": true, "type": "live_data.required", "action.kind": "web_required", "intent.category": "web.research", "intent.subtype": "scholarly_research", "routeTarget": "WEB_REQUEST" }
+    },
+    {
+      "id": "research-domain-web-on",
+      "input": "Find me a research paper on DHT in distributed computing",
+      "setup": { "webMode": true },
+      "expected": { "handledLocally": false, "type": "web.research", "toolMode": "research", "intent.category": "web.research", "routeTarget": "WIDGET_RENDER", "routeMetadata.contractVersion": 1, "routeMetadata.authority": "frontend" }
+    },
+    {
+      "id": "research-peer-reviewed-web-off",
+      "input": "Find peer-reviewed studies about sleep",
+      "expected": { "handledLocally": true, "type": "live_data.required", "action.kind": "web_required", "intent.category": "web.research", "routeTarget": "WEB_REQUEST" }
+    },
+    {
+      "id": "research-journal-web-on",
+      "input": "Find journal articles about calculus education",
+      "setup": { "webMode": true },
+      "expected": { "handledLocally": false, "type": "web.research", "toolMode": "research", "routeTarget": "WIDGET_RENDER" }
+    },
+    {
+      "id": "web-weather-off",
+      "input": "weather in Chennai",
+      "expected": { "handledLocally": true, "type": "live_data.required", "action.kind": "web_required", "intent.category": "web.weather", "routeTarget": "WEB_REQUEST" }
+    },
+    {
+      "id": "web-weather-on",
+      "input": "weather in Chennai",
+      "setup": { "webMode": true },
+      "expected": { "handledLocally": false, "type": "web.weather", "toolMode": "weather", "routeTarget": "WEATHER_REQUEST" }
+    },
+    {
+      "id": "web-stable-weather-concept",
+      "input": "what causes weather",
+      "expected": { "handledLocally": false, "routeTarget": "SAGE_RESPONSE" }
+    },
+    {
+      "id": "agent-study",
+      "input": "quiz me on photosynthesis",
+      "expected": { "handledLocally": false, "type": "study.quiz", "agentMode": "vera_only", "routeTarget": "WIDGET_RENDER" }
+    },
+    {
+      "id": "agent-simple-question",
+      "input": "what is photosynthesis?",
+      "expected": { "handledLocally": false, "type": "agent.sage", "agentMode": "sage_only", "routeTarget": "SAGE_RESPONSE" }
+    },
+    {
+      "id": "agent-simple-css",
+      "input": "how do I center a div in CSS?",
+      "expected": { "handledLocally": false, "type": "agent.sage", "agentMode": "sage_only", "routeTarget": "SAGE_RESPONSE" }
+    },
+    {
+      "id": "agent-complex-analysis",
+      "input": "compare the philosophical implications of determinism and free will across Kant, Hume, and modern neuroscience",
+      "expected": { "handledLocally": false, "type": "agent.vera", "agentMode": "vera_only", "routeTarget": "VERA_RESPONSE" }
+    },
+    {
+      "id": "agent-code-generation",
+      "input": "write a Python function that implements binary search with proper error handling",
+      "expected": { "handledLocally": false, "type": "code.review", "agentMode": "vera_only", "routeTarget": "CODE_ACTION" }
+    },
+    {
+      "id": "agent-override-sage",
+      "input": "@SAGE explain the tradeoffs of microservices and a monolith",
+      "expected": { "handledLocally": false, "agentMode": "sage_only", "routeTarget": "SAGE_RESPONSE", "routeMetadata.agentOverride": true }
+    },
+    {
+      "id": "agent-override-vera",
+      "input": "@VERA what is 2+2?",
+      "expected": { "handledLocally": false, "agentMode": "vera_only", "routeTarget": "VERA_RESPONSE", "routeMetadata.agentOverride": true }
+    },
+    {
+      "id": "agent-override-peer",
+      "input": "@PEER review my argument about climate policy",
+      "expected": { "handledLocally": false, "agentMode": "peer_review", "routeTarget": "VERA_RESPONSE", "routeMetadata.agentOverride": true }
+    },
+    {
+      "id": "location-where",
+      "input": "where is Tokyo?",
+      "expected": { "handledLocally": false, "type": "agent.sage", "intent.category": "query.location", "intent.params.location": "Tokyo", "routeTarget": "SAGE_RESPONSE" }
+    },
+    {
+      "id": "location-city-facts",
+      "input": "tell me facts about Chennai",
+      "expected": { "handledLocally": false, "intent.category": "query.location", "intent.params.location": "Chennai", "routeTarget": "SAGE_RESPONSE" }
+    },
+    {
+      "id": "location-globe-explicit",
+      "input": "show Japan on the globe",
+      "expected": { "handledLocally": true, "type": "globe.open", "action.kind": "globe_open", "action.location": "Japan", "routeTarget": "WIDGET_RENDER" }
+    },
+    {
+      "id": "location-globe-slash",
+      "input": "/globe Paris, TX",
+      "expected": { "handledLocally": true, "type": "globe.open", "action.kind": "globe_open", "action.location": "Paris, TX", "routeTarget": "WIDGET_RENDER" }
+    },
+    {
+      "id": "clear-chat",
+      "input": "clear chat",
+      "expected": { "handledLocally": true, "type": "clear.chat", "action.kind": "clear_chat", "routeTarget": "LOCAL_ACTION" }
+    }
+  ]
+}

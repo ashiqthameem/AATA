@@ -1,0 +1,43 @@
+# Everything AATA's setup may download, and how big it is. Read by setup_mac.sh and
+# setup_windows.ps1 (key=value, sizes in bytes). Checked against the sources on 2026-12-20.
+
+# Private Python, used only when the computer has no suitable one.
+# From https://github.com/astral-sh/python-build-standalone/releases (the builds the "uv" tool uses).
+# Hashes are from that release's SHA256SUMS file. To update: change all of these lines together.
+PYTHON_VERSION=3.12.16
+PYTHON_BASE_URL=https://github.com/astral-sh/python-build-standalone/releases/download/20261215
+PYTHON_MAC_ARM_FILE=cpython-3.12.16+20261215-aarch64-apple-darwin-install_only_stripped.tar.gz
+PYTHON_MAC_ARM_SHA256=608715a9847420a9928bdf8d2fb8138b85fdd688880a5f957c25513160597255
+PYTHON_MAC_ARM_SIZE=22754654
+PYTHON_MAC_INTEL_FILE=cpython-3.12.16+20261215-x86_64-apple-darwin-install_only_stripped.tar.gz
+PYTHON_MAC_INTEL_SHA256=c6383b7e07bfda82bde259e716b1a66b57e794601bc883c4a60a14d5685fa995
+PYTHON_MAC_INTEL_SIZE=22298272
+PYTHON_WIN_X64_FILE=cpython-3.12.16+20261215-x86_64-pc-windows-msvc-install_only_stripped.tar.gz
+PYTHON_WIN_X64_SHA256=51ce1061f62891598a63d3adefd55d4e6381ac82f2d2dbc7fe352511789831da
+PYTHON_WIN_X64_SIZE=22404750
+PYTHON_WIN_ARM_FILE=cpython-3.12.16+20261215-aarch64-pc-windows-msvc-install_only_stripped.tar.gz
+PYTHON_WIN_ARM_SHA256=64477f2573a4acc1c61310ea50e5d02320da04c0529a61e1f93bc52325b53fcc
+PYTHON_WIN_ARM_SIZE=21431264
+PYTHON_DISK=75000000
+
+# The Python packages in App/requirements.txt, from https://pypi.org
+PACKAGES_SIZE=31000000
+PACKAGES_DISK=170000000
+
+# Ollama. Always the newest official version, checked by its maker's signature, not a fixed hash.
+# The sizes here are used only when ollama.com does not report one.
+OLLAMA_MAC_URL=https://ollama.com/download/Ollama-darwin.zip
+OLLAMA_MAC_SIZE=238525777
+OLLAMA_MAC_DISK=750000000
+OLLAMA_WIN_URL=https://ollama.com/download/OllamaSetup.exe
+OLLAMA_WIN_SIZE=2108669680
+OLLAMA_WIN_DISK=4000000000
+
+# The two AI models, fetched by Ollama itself from registry.ollama.ai
+SAGE_MODEL=gemma2:2b
+SAGE_SIZE=1629518495
+VERA_MODEL=llama3.1:8b
+VERA_SIZE=4920753328
+
+# Space to leave free on the disk after setup.
+SPARE_DISK=1000000000

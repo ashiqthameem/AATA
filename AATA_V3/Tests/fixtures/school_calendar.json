@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "district": "DISTRICT",
+  "schoolYear": "2028-2029",
+  "source": "Invented A/B block-schedule calendar for the tests. It is not any real school's year. Replace it with your own in Data/AATA_SchoolCalendar.json.",
+  "highSchoolDay": {
+    "start": "09:10",
+    "end": "15:40"
+  },
+  "firstDay": "2028-09-06",
+  "lastDay": "2029-06-15",
+  "cycle": {
+    "letters": [
+      "A",
+      "B"
+    ],
+    "anchorDate": "2028-09-12",
+    "anchorLetter": "B",
+    "note": "The letter advances one per school day, so it drifts across weekdays and past every holiday below."
+  },
+  "semesters": [
+    {
+      "name": "1st Semester",
+      "start": "2028-09-06",
+      "end": "2029-01-26",
+      "expectedSchoolDays": 87
+    },
+    {
+      "name": "2nd Semester",
+      "start": "2029-01-29",
+      "end": "2029-06-15",
+      "expectedSchoolDays": 87
+    }
+  ],
+  "terms": [
+    {
+      "name": "Term 1",
+      "start": "2028-09-06",
+      "end": "2028-11-03"
+    },
+    {
+      "name": "Term 2",
+      "start": "2028-11-06",
+      "end": "2029-01-26"
+    },
+    {
+      "name": "Term 3",
+      "start": "2029-01-29",
+      "end": "2029-04-06"
+    },
+    {
+      "name": "Term 4",
+      "start": "2029-04-16",
+      "end": "2029-06-15"
+    }
+  ],
+  "nonSchoolDays": [
+    {
+      "date": "2028-09-22",
+      "reason": "Staff Day"
+    },
+    {
+      "date": "2028-10-16",
+      "reason": "Autumn Break"
+    },
+    {
+      "date": "2028-10-17",
+      "reason": "Autumn Break"
+    },
+    {
+      "date": "2028-10-18",
+      "reason": "Autumn Break"
+    },
+    {
+      "date": "2028-11-23",
+      "reason": "School Holiday"
+    },
+    {
+      "date": "2028-11-24",
+      "reason": "School Holiday"
+    },
+    {
+      "date": "2028-12-25",
+      "reason": "Winter Break"
+    },
+    {
+      "date": "2028-12-26",
+      "reason": "Winter Break"
+    },
+    {
+      "date": "2028-12-27",
+      "reason": "Winter Break"
+    },
+    {
+      "date": "2028-12-28",
+      "reason": "Winter Break"
+    },
+    {
+      "date": "2028-12-29",
+      "reason": "Winter Break"
+    },
+    {
+      "date": "2029-01-01",
+      "reason": "Winter Break"
+    },
+    {
+      "date": "2029-01-02",
+      "reason": "Winter Break"
+    },
+    {
+      "date": "2029-01-03",
+      "reason": "Winter Break"
+    },
+    {
+      "date": "2029-01-04",
+      "reason": "Winter Break"
+    },
+    {
+      "date": "2029-01-05",
+      "reason": "Winter Break"
+    },
+    {
+      "date": "2029-02-12",
+      "reason": "Midwinter Break"
+    },
+    {
+      "date": "2029-02-13",
+      "reason": "Midwinter Break"
+    },
+    {
+      "date": "2029-02-14",
+      "reason": "Midwinter Break"
+    },
+    {
+      "date": "2029-02-15",
+      "reason": "Midwinter Break"
+    },
+    {
+      "date": "2029-02-16",
+      "reason": "Midwinter Break"
+    },
+    {
+      "date": "2029-03-09",
+      "reason": "Snow Make-Up Day",
+      "conditional": true
+    },
+    {
+      "date": "2029-04-09",
+      "reason": "Spring Break"
+    },
+    {
+      "date": "2029-04-10",
+      "reason": "Spring Break"
+    },
+    {
+      "date": "2029-04-11",
+      "reason": "Spring Break"
+    },
+    {
+      "date": "2029-04-12",
+      "reason": "Spring Break"
+    },
+    {
+      "date": "2029-04-13",
+      "reason": "Spring Break"
+    },
+    {
+      "date": "2029-05-04",
+      "reason": "Snow Make-Up Day",
+      "conditional": true
+    },
+    {
+      "date": "2029-05-28",
+      "reason": "School Holiday"
+    }
+  ],
+  "noCycleDays": [
+    {
+      "date": "2028-11-14",
+      "reason": "EXAM_DAY: a school day on a special schedule, so it does not advance the A/B cycle",
+      "evidence": "Counting a special-schedule day as a normal cycle day puts every later date on the wrong letter."
+    }
+  ],
+  "earlyRelease": [
+    {
+      "date": "2029-01-26",
+      "reason": "Early Release / End of Semester"
+    },
+    {
+      "date": "2029-06-15",
+      "reason": "Early Release / Last Day of School"
+    }
+  ]
+}
